@@ -47,6 +47,10 @@ export default function GameLive() {
     return wheelState?.host_name === playerName;
   }, [wheelState?.host_name, playerName]);
 
+  const isDiceHost = useMemo(() => {
+    return diceState?.host_name === playerName;
+  }, [diceState?.host_name, playerName]);
+
   const isActiveDicePlayer = useMemo(() => {
     return diceState?.active_players.includes(String(playerName)) ?? false;
   }, [diceState?.active_players, playerName]);
@@ -373,11 +377,9 @@ export default function GameLive() {
         return;
       }
 
-      // Re-fetch latest after saving
       const latest = await fetchDiceState();
       if (!latest) return;
 
-      // If everyone rolled, compute the round result
       const everyoneRolled = latest.active_players.every((name) => {
         const value = latest.rolls?.[name];
         return typeof value === "number";
